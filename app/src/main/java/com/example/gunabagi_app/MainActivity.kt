@@ -1,47 +1,50 @@
 package com.example.gunabagi_app
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import com.example.gunabagi_app.ui.auth.AuthScreen
+import com.example.gunabagi_app.ui.auth.AuthViewModel
 import com.example.gunabagi_app.ui.theme.GunaBagiAppTheme
 
 class MainActivity : ComponentActivity() {
+
+    // Inisialisasi AuthViewModel menggunakan delegasi viewModels()
+    private val authViewModel: AuthViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
+            // Bungkus dengan Theme bawaan Android Studio agar desain Material 3 aktif
             GunaBagiAppTheme {
-                Scaffold( modifier = Modifier.fillMaxSize() ) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    // Panggil AuthScreen yang sudah kita buat
+                    AuthScreen(
+                        viewModel = authViewModel,
+                        onAuthSuccess = { role ->
+                            // Sementara waktu, karena halaman dashboard donatur/panti belum dibuat,
+                            // kita tampilkan Toast penanda terlebih dahulu untuk mengetes apakah alur berhasil.
+                            Toast.makeText(
+                                this,
+                                "Login Sukses sebagai: ${role.uppercase()}",
+                                Toast.LENGTH_LONG
+                            ).show()
+
+                            // NANTI DI SINI: Tempat kalian menaruh logika NavHost untuk pindah
+                            // ke halaman Haidar (jika donatur) atau halaman Ferry (jika panti).
+                        }
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    GunaBagiAppTheme {
-        Greeting("Android")
     }
 }

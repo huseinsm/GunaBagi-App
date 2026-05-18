@@ -59,5 +59,6 @@ dependencies {
     implementation("io.github.jan-tennert.supabase:postgrest-kt:2.1.3") // Database
     implementation("io.github.jan-tennert.supabase:gotrue-kt:2.1.3")    // Auth
     implementation("io.github.jan-tennert.supabase:storage-kt:2.1.3")   // Storage
-    implementation("io.ktor:ktor-client-android:2.3.8")                 // Engine untuk API
+    implementation("io.ktor:ktor-client-android:2.3.8")
+    implementation("androidx.compose.material:material-icons-extended:1.6.0")// Engine untuk API
 }
