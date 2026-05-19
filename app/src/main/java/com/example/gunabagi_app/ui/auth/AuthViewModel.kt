@@ -26,6 +26,12 @@ class AuthViewModel : ViewModel() {
     private val _authState = MutableStateFlow<AuthState>(AuthState.Idle)
     val authState: StateFlow<AuthState> = _authState.asStateFlow()
 
+    // Menyimpan userId dan nama dari user yang sedang login
+    var currentUserId: String? = null
+        private set
+    var currentUserName: String? = null
+        private set
+
     // 1. FUNGSI REGISTER (VERSI PERBAIKAN)
     fun register(email: String, password: String, nama: String, role: String, telepon: String) {
         viewModelScope.launch {
@@ -55,6 +61,8 @@ class AuthViewModel : ViewModel() {
                 // Insert profile ke tabel 'users' di Supabase
                 SupabaseClient.client.from("users").insert(newUser)
 
+                currentUserId = userId
+                currentUserName = newUser.name
                 _authState.value = AuthState.Success(newUser)
             } catch (e: Exception) {
                 val errorMsg = when {
@@ -91,10 +99,22 @@ class AuthViewModel : ViewModel() {
                         filter { eq("id", currentAuthId) }
                     }.decodeSingle<User>()
 
+                currentUserId = currentAuthId
+                currentUserName = userProfile.name
                 _authState.value = AuthState.Success(userProfile)
             } catch (e: Exception) {
                 _authState.value = AuthState.Error(e.localizedMessage ?: "Email atau Password salah")
             }
+        }
+    }
+
+    // 3. FUNGSI LOGOUT
+    fun logout() {
+        viewModelScope.launch {
+            try {
+                SupabaseClient.client.auth.signOut()
+            } catch (_: Exception) { }
+            _authState.value = AuthState.Idle
         }
     }
 

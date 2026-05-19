@@ -3,7 +3,7 @@ package com.example.gunabagi_app.data
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-// 1. Modul Husein (Autentikasi & Profil)
+// 1. Modul semua (Autentikasi & Profil)
 @Serializable
 data class User(
     @SerialName("id") val id: String, // Menggunakan UUID dari Supabase Auth
@@ -52,5 +52,29 @@ data class Testimonial(
     @SerialName("user_id") val userId: String, // Relasi ke User.id
     @SerialName("title") val title: String,
     @SerialName("content") val content: String,
+    @SerialName("created_at") val createdAt: String? = null
+)
+
+// 6. Artikel Pusat Informasi (Husein)
+@Serializable
+data class Article(
+    @SerialName("id") val id: Int = 0,
+    @SerialName("user_id") val userId: String,
+    @SerialName("title") val title: String,
+    @SerialName("content") val content: String,
+    @SerialName("author_name") val authorName: String = "",
+    @SerialName("created_at") val createdAt: String? = null
+)
+
+// 7. Permintaan Barang (Panti → Donatur)
+@Serializable
+data class ItemRequest(
+    @SerialName("id") val id: Int = 0,
+    @SerialName("item_id") val itemId: Int,
+    @SerialName("item_title") val itemTitle: String = "",
+    @SerialName("donatur_id") val donaturId: String,
+    @SerialName("panti_id") val pantiId: String,
+    @SerialName("panti_name") val pantiName: String = "",
+    @SerialName("status") val status: String = "menunggu", // menunggu / diterima / ditolak
     @SerialName("created_at") val createdAt: String? = null
 )
